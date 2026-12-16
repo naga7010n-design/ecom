@@ -26,7 +26,10 @@ public class UserController {
     public List<User> getAll() {
         return service.getAll();
     }
-
+@GetMapping({"/{id}"})
+    public User getByIdUser(@PathVariable Long id){
+        return service.getById(id);
+    }
     @DeleteMapping("/{id}")
     public void delete(@PathVariable long id){
         service.delete(id);

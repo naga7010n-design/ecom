@@ -1,7 +1,7 @@
 package com.example.demo.controller;
 
 
-import com.example.demo.entity.Cart;
+import com.example.demo.entity.CartItem;
 import com.example.demo.service.CartService;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,29 +12,33 @@ import java.util.List;
 @RequestMapping("/cart")
 public class CartController {
 
-    private final CartService service;
+    private final CartService cartService;
 
-
-    public CartController(CartService service) {
-        this.service = service;
+    public CartController(CartService cartService) {
+        this.cartService = cartService;
     }
 
-    @PostMapping
-    public Cart add(@RequestBody Cart cart) {
-        return service.add(cart);
+    @PostMapping("/add")
+    public CartItem add(@RequestParam Long userId, @RequestParam Long productId, @RequestParam Integer quantity) {
+        return cartService.add(userId, productId, quantity);
     }
 
-    @GetMapping("/{userId}")
-    public List<Cart> get(@PathVariable Long userId) {
-        return service.getByUser(userId);
-    }
-    @GetMapping("/{userId}/total")
-    public BigDecimal total(@PathVariable Long userId) {
-        return service.getTotal(userId);
+    @GetMapping("/user/{userId}")
+    public List<CartItem> getByUser(@PathVariable Long userId) {
+        return cartService.getByUser(userId);
     }
 
-    @DeleteMapping("/{cartId}")
-    public void delete(@PathVariable Long cartId) {
-        service.delete(cartId);
+    @GetMapping("/total/{userId}")
+    public BigDecimal getTotal(@PathVariable Long userId) {
+        return cartService.getTotal(userId);
+    }
+
+    @DeleteMapping("/item/{cartItemId}")
+    public void delete(@PathVariable Long cartItemId) {
+        cartService.delete(cartItemId);
+    }
+    @DeleteMapping("/clear/{userId}")
+    public void clear(@PathVariable Long userId) {
+        cartService.clearCart(userId);
     }
 }
