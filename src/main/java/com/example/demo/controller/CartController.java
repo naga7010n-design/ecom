@@ -24,7 +24,7 @@ public class CartController {
     }
 
     @GetMapping("/user/{userId}")
-    public List<CartItem> getByUser(@PathVariable Long userId) {
+    public List<CartItem> getByUserId(@PathVariable Long userId) {
         return cartService.getByUser(userId);
     }
 

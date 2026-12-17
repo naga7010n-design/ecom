@@ -20,7 +20,7 @@ public class QuartzConfig {
     public Trigger stockTrigger(JobDetail stockJobDetail) {
         return TriggerBuilder.newTrigger()
                 .forJob(stockJobDetail)
-                .withSchedule(SimpleScheduleBuilder.repeatMinutelyForever(1))
+                .withSchedule(SimpleScheduleBuilder.simpleSchedule().withIntervalInHours(1))
                 .build();
     }
 }

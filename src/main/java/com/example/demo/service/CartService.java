@@ -11,7 +11,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CartService {
@@ -71,7 +70,7 @@ public class CartService {
     public BigDecimal getTotal(Long userId) {
         BigDecimal total = BigDecimal.ZERO;
 
-        for (CartItem item : getByUser(userId)) {
+        for (CartItem item :getByUser(userId)) {
             BigDecimal price = item.getProduct().getPrice();
             BigDecimal amount = price.multiply(BigDecimal.valueOf(item.getQuantity()));
             total = total.add(amount);

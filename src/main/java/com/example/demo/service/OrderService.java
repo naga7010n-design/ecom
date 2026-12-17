@@ -34,9 +34,7 @@ public class OrderService {
 
     @Transactional
     public Order placeOrder(Long userId) {
-        Cart cart = cartRepository.findByUser_Id(userId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "user Cart is empty"));
-
+        Cart cart = cartRepository.findByUser_Id(userId).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "user Cart is empty"));
         List<CartItem> cartItems = cartItemRepository.findByCart_Id(cart.getId());
         if (cartItems.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cart is empty");
@@ -45,36 +43,28 @@ public class OrderService {
         order.setOrderNumber(UUID.randomUUID().toString());
         order.setOrderDate(LocalDateTime.now());
         order.setUser(cart.getUser());
-        BigDecimal total=BigDecimal.ZERO;
+        BigDecimal total = BigDecimal.ZERO;
         for (CartItem cartItem : cartItems) {
             Product product = cartItem.getProduct();
-
             if (cartItem.getQuantity() > product.getQuantity()) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                        "Not enough stock for " + product.getName());
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "not enough stock for : " + product.getName());
             }
-
             product.setQuantity(product.getQuantity() - cartItem.getQuantity());
-
             OrderItem item = new OrderItem();
             item.setOrder(order);
             item.setProduct(product);
             item.setQuantity(cartItem.getQuantity());
             item.setPrice(product.getPrice());
-            BigDecimal itemTotal=product.getPrice().multiply(BigDecimal.valueOf(cartItem.getQuantity()));
-            total=total.add(itemTotal);
+            BigDecimal itemtotal=product.getPrice().multiply(BigDecimal.valueOf(cartItem.getQuantity()));
+            total=total.add(itemtotal);
             order.getOrderItems().add(item);
-
         }
-order.setTotalAmount(total);
+        order.setTotalAmount(total);
         Order savedOrder = orderRepository.save(order);
-
         cartItemRepository.deleteAll(cartItems);
-
         return savedOrder;
     }
 
-    public List<Order> getByUser(Long userId) {
-        return orderRepository.findByUser_Id(userId);
+    public List<Order> getByUser(Long userId) {return orderRepository.findByUser_Id(userId);
     }
 }

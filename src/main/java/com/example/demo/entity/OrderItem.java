@@ -2,10 +2,8 @@
 package com.example.demo.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
-//@MayToOne on order says many order-item rows can belong to the same order.
 @Entity
 @Table(name = "order_items")
 public class OrderItem {
